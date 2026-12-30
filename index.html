@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b"><meta name="description" content="MopoWiki 2.0 – mopojen, pitbikejen ja moottorien tietopankki.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>MopoWiki 2.0</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0f16;--panel:#151c27;--panel2:#202b3b;--line:#303d50;--txt:#edf3fb;--muted:#a9b7ca;--green:#73e2b4;--blue:#8eb8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -5%,#1d3945 0,transparent 38%),var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1180px;margin:auto;padding:30px 18px 20px}.eyebrow{color:var(--green);font-weight:850;letter-spacing:.16em;text-transform:uppercase;font-size:.73rem}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1;margin:10px 0}header p{max-width:760px;color:var(--muted);margin:12px 0}
+.wrap{max-width:1180px;margin:auto;padding:0 16px 50px}.warning{border:1px solid #66572c;background:#292516;color:#f4e8bd;padding:14px 16px;border-radius:15px;margin:12px 0 18px}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}input,select{background:#101722;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit}.search input{flex:1;min-width:210px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 15px}.tab{white-space:nowrap;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:99px;padding:10px 15px;cursor:pointer}.tab.active{background:var(--green);color:#082116;border-color:var(--green);font-weight:850}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:15px}.card{background:linear-gradient(145deg,var(--panel),#111720);border:1px solid var(--line);border-radius:18px;overflow:hidden}.photo{height:190px;background:#1a2532}.photo img{width:100%;height:100%;object-fit:cover;display:block}.content{padding:16px}.tag{display:inline-block;font-size:.72rem;color:var(--green);border:1px solid #376b59;border-radius:99px;padding:3px 9px;margin:0 5px 8px 0}.content h2{font-size:1.28rem;margin:0 0 4px}.sub{color:var(--muted);font-size:.92rem}.content p{margin:8px 0}.details{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.details summary{color:var(--blue);font-weight:750;cursor:pointer}.details ul{padding-left:20px;color:#d4deeb}.sectiontitle{font-size:1.4rem;margin:30px 0 12px}.smallgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.small{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.small b{color:var(--green)}.empty{padding:28px;border:1px dashed var(--line);border-radius:15px;color:var(--muted);text-align:center}.foot{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;color:var(--muted);font-size:.86rem}a{color:var(--blue)}
+</style></head>
+<body>
+<header><div class="eyebrow">Mopojen ja pikkupyörien tietopankki</div><h1>MopoWiki <span style="color:var(--green)">2.0</span></h1>
+<p>Katsele eri mopoja, Monkey-tyylisiä mankeja, pitbikejä ja moottoriperheitä. Jokaisella mallikortilla on oma kuva, perustiedot ja huolto-osio.</p></header>
+<main class="wrap">
+<div class="warning"><b>Tärkeä:</b> Tietopankki keskittyy mallien tunnistamiseen, huoltoon, turvallisuuteen ja laillisiin ulkonäköpäivityksiin. Tieliikennemopon rakennetta tai suorituskykyä muuttavat osat voivat tehdä ajoneuvosta määräysten vastaisen ja vaikuttaa vakuutuksiin.</div>
+<div class="search"><input id="q" placeholder="Hae: YX160, Monkey, Derbi, AM6, GY6..." aria-label="Haku"><select id="type"><option value="all">Kaikki tyypit</option><option>2-tahti</option><option>4-tahti</option><option>Moottoriperhe</option></select></div>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-tab="all">Kaikki</button><button class="tab" data-tab="pitbike">Pitbike / YX</button><button class="tab" data-tab="monkey">Monkey / manki</button><button class="tab" data-tab="derbi">Derbi / Rabasa</button><button class="tab" data-tab="am6">AM6-mopot</button><button class="tab" data-tab="scooter">Skootterit / GY6</button><button class="tab" data-tab="engines">Moottorit</button><button class="tab" data-tab="parts">Osat ja huolto</button>
+</nav>
+<div id="intro"></div><section class="grid" id="cards"></section>
+<h2 class="sectiontitle">Mitä mopoon yleensä vaihdetaan tai lisätään?</h2>
+<div class="smallgrid">
+<div class="small"><b>Ulkonäkö ja varusteet</b><br>Peilit, kahvat, tankosuojat, tarrasarjat, kilventelineet, istuinpäälliset ja hyväksytyt valot.</div>
+<div class="small"><b>Huolto-osat</b><br>Ilmansuodatin, sytytystulppa, ketju, rattaat, vaijerit, tiivisteet ja laakerit alkuperäistä vastaavina.</div>
+<div class="small"><b>Jarrut ja alusta</b><br>Oikean mallin jarrupalat, jarrulevyt, renkaat ja alkuperäistä vastaavat alustan huolto-osat.</div>
+<div class="small"><b>Moottorin korjaus</b><br>Mäntä, sylinteri, kytkinosat, venttiiliosat tai tiivistesarja kuluneen moottorin kunnostamiseen valmistajan ohjeiden mukaan.</div>
+</div>
+<h2 class="sectiontitle">Moottoriperheet lyhyesti</h2>
+<div class="smallgrid">
+<div class="small"><b>AM6</b><br>Minarellin nestejäähdytteinen 2-tahtinen, kuusivaihteinen manuaalimoottori.</div>
+<div class="small"><b>Rabasa</b><br>Derbin 2-tahtimoottorit. Tunnettuja koodeja EBS/EBE sekä D50B0/D50B1.</div>
+<div class="small"><b>GY6</b><br>Yleinen 4-tahtinen skootterimoottoriperhe, usein variaattorilla.</div>
+<div class="small"><b>YX160</b><br>160-kuutioinen yksisylinterinen 4-tahtinen pitbike-/minipyörämoottori. Tarkista aina tarkka moottorikoodi.</div>
+<div class="small"><b>Monkey-vaakamoottori</b><br>Vaakasylinterinen 4-tahtimoottori. Lifan, YX ja useat muut valmistajat tekevät eri versioita.</div>
+</div>
+<div class="foot">
+Kuvat ovat havainnollistavia mallityyppikuvia, eivät valmistajien virallisia tuotekuvia. Ajoneuvomallien vuosiversiot ja moottorit vaihtelevat markkina-alueittain. Tarkista moottorikoodi, tyyppikilpi ja varaosanumero ennen tilaamista.<br><br>
+Lähteitä: <a href="https://hondanews.eu/eu/lt/motorcycles/media/pressreleases/525820/25ym-honda-monkey-125" target="_blank" rel="noopener">Honda Monkey 125 tekniset tiedot</a> ·
+<a href="https://www.shop-kaelis.fr/en/moteurs-complets/6996-2166-engine-yx160-choice-of-gray-or-black.html" target="_blank" rel="noopener">YX160-moottorin esimerkkitiedot</a> ·
+<a href="https://beedspeed.com/en-us/pages/identifying-what-engine-you-have" target="_blank" rel="noopener">Moottorikoodien tunnistus</a>
+</div>
+</main>
+<script>
+const data=[
+{g:"pitbike",t:"4-tahti",name:"YX160 pitbike",sub:"160 cm³ • YX-vaakamoottori • pitbike",img:"images/yx160-pitbike.jpg",desc:"Pienikokoinen maastohenkinen pitbike. YX160 on moottoriperhe, jota käytetään monissa minipyörissä.",models:"YX160-moottorilla varustetut pitbiket ja eri valmistajien rungot.",facts:["Yksisylinterinen 4-tahtimoottori.","Tarkka käynnistys-, vaihteisto- ja öljyjärjestelmä riippuu versiosta.","Moottorin tunnus ja rungon kiinnitykset pitää tarkistaa erikseen."],care:["Tarkista moottoriöljy ja vaihda se valmistajan huolto-ohjeella.","Tarkista ketjun linja, kireys ja voitelu.","Tarkista jarrujen, renkaiden ja ohjauksen kunto ennen ajoa."]},
+{g:"monkey",t:"4-tahti",name:"Honda Monkey",sub:"Monkey-tyylinen minipyörä",img:"images/honda-monkey-tyylinen.jpg",desc:"Honda Monkey on ikoninen pienikokoinen minipyörä. Uudempi Monkey 125 käyttää ilmajäähdytteistä 124 cm³ 4-tahtimoottoria.",models:"Honda Monkey Z50 -sukupolvet ja Monkey 125.",facts:["Vuoden 2025 Monkey 125: 124 cm³, ilmajäähdytteinen SOHC 4-tahti.","Viisivaihteinen vaihteisto ja polttoaineen ruiskutus.","Eri sukupolvien osat eivät ole automaattisesti yhteensopivia."],care:["Käytä vuosimallin mukaista öljyä ja huoltoväliä.","Tarkista venttiilivälykset huolto-ohjelman mukaan.","Tarkista renkaat, ketju ja jarrut."]},
+{g:"monkey",t:"4-tahti",name:"Skyteam Monkey",sub:"Monkey-replika / vaakamoottori",img:"images/skyteam-monkey-tyylinen.jpg",desc:"Skyteam valmistaa Monkey-tyylisiä minipyöriä. Moottori- ja sähköversiot vaihtelevat vuosimallin mukaan.",models:"Skyteam Monkey ja muut vastaavat manki-tyyliset mallit.",facts:["Vaakasuuntaiset 4-tahtimoottorit ovat yleisiä.","Moottoriversio voi olla eri valmistajalta ja eri tilavuudella.","Tarkista moottorin koodi sekä sähköliittimet."],care:["Tarkista öljy ja venttiilit mallikohtaisen ohjeen mukaan.","Tarkista ketjun ja rattaiden kuluminen.","Tarkista jarruvalot, vilkut ja valot."]},
+{g:"monkey",t:"4-tahti",name:"Lifan Monkey / vaakamoottori",sub:"Lifan-vaihtomoottoriperhe",img:"images/skyteam-monkey-tyylinen.jpg",desc:"Lifanilta löytyy useita vaakamoottoreita. Sama ulkonäkö ei takaa samaa sähköjärjestelmää tai kiinnityksiä.",models:"Lifan-vaakamoottorilla rakennetut Monkey- ja minimopopohjaiset ajoneuvot.",facts:["Useita tilavuuksia ja vaihteistoversioita.","Käynnistys- ja johtosarjaratkaisut vaihtelevat.","Moottorikoodi ratkaisee osien sopivuuden."],care:["Tarkista moottorikoodi ennen varaosia.","Käytä valmistajan mukaista öljyä.","Tarkista kiinnitykset, ketjulinja ja sähköjen kunto."]},
+{g:"derbi",t:"2-tahti",name:"Derbi Senda",sub:"Enduro / supermoto",img:"images/derbi-senda-supermoto.jpg",desc:"Derbi Senda on suosittu manuaalimopo, jota on tehty enduro- ja supermoto-versioina.",models:"Senda X-Treme, X-Race, DRD Racing ja DRD Pro.",facts:["Mallivuodesta riippuen EBS/EBE- tai D50B-moottoriperhe.","Nestejäähdytteinen 2-tahtimoottori monissa 50-malleissa.","Tarkista vuosimalli ja moottorikoodi."],care:["Tarkista vaihteistoöljy ja kytkimen toiminta.","Tarkista jäähdytysneste ja vesipumppu.","Huolla ketju, rattaat, jarrut ja renkaat."]},
+{g:"am6",t:"2-tahti",name:"Rieju MRT",sub:"Enduro / supermoto • AM6-versiot",img:"images/rieju-mrt-enduro.jpg",desc:"Rieju MRT on enduro- ja supermoto-tyylinen manuaalimopo. Moottori riippuu mallista ja vuosimallista.",models:"MRT 50 Enduro ja MRT 50 SM.",facts:["AM6-moottori on yleinen monissa MRT 50 -versioissa.","Nestejäähdytys ja kuusivaihteinen manuaalivaihteisto yleisiä.","Tarkista mallivuosikohtaiset erot."],care:["Jäähdytysjärjestelmän tarkastus.","Kytkin- ja vaihteistoöljyn huolto.","Jarrujen, ketjun ja renkaiden tarkastus."]},
+{g:"am6",t:"2-tahti",name:"Yamaha DT50",sub:"Enduro-mallinen manuaalimopo",img:"images/yamaha-dt-enduro.jpg",desc:"DT50-mallistossa on useita sukupolvia. Monissa versioissa on käytetty AM6-moottoriperhettä.",models:"Yamaha DT50 R ja DT50 X, vuosimallista riippuen.",facts:["Moottoriversio pitää varmistaa vuosimallin ja koodin mukaan.","Enduro- ja supermoto-henkisiä versioita.","Osien sopivuus voi erota sukupolvien välillä."],care:["Tarkista moottorikoodi ennen osien tilaamista.","Huolla ketju ja jarrut.","Tarkista jäähdytys, jos kyseessä on nestejäähdytteinen versio."]},
+{g:"am6",t:"2-tahti",name:"Beta RR 50",sub:"Enduro / motard",img:"images/rieju-mrt-enduro.jpg",desc:"Beta RR 50 -mallistoa on saatavana eri varusteluilla ja vuosimalleilla. Moottorin tarkka versio on tarkistettava yksilöstä.",models:"Beta RR 50 Enduro ja Motard.",facts:["AM6-tyyppinen moottori yleinen monissa versioissa.","Varustelu ja päästöjärjestelmät muuttuvat vuosimallin mukaan."],care:["Tarkista moottorikoodi ja ohjekirja.","Huolla nesteet ja voimansiirto.","Tarkista alusta ja jarrut."]},
+{g:"scooter",t:"4-tahti",name:"GY6 50 -skootterit",sub:"139QMA / 139QMB",img:"images/skyteam-monkey-tyylinen.jpg",desc:"GY6 on yleinen 4-tahtinen skootterimoottoriperhe. 50-kuutioisissa esiintyvät usein 139QMA- ja 139QMB-tunnukset.",models:"Monet kiinalaispohjaiset 50 cc 4-tahtiskootterit.",facts:["Yksisylinterinen 4-tahtimoottori.","Usein CVT-variaattorivoimansiirto.","Kotelon pituudessa ja osissa on versioeroja."],care:["Tarkista öljy ja venttiilit.","Huolla ilmansuodatin.","Tarkista hihnakotelon yleiskunto huolto-ohjeen mukaan."]},
+{g:"scooter",t:"4-tahti",name:"GY6 125 -skootterit",sub:"152QMI / 152QMJ",img:"images/skyteam-monkey-tyylinen.jpg",desc:"GY6-sukuun kuuluu myös suurempia skootterimoottoreita. 152QMI- ja 152QMJ-tunnukset esiintyvät monissa 125-luokan malleissa.",models:"Useat kiinalaispohjaiset 125 cc skootterit.",facts:["Yksisylinterinen 4-tahtirakenne.","CVT-voimansiirto on yleinen.","Tarkista moottorikoodi ja koteloversio."],care:["Öljynvaihto valmistajan ohjeella.","Venttiilien ja jäähdytyksen tarkistus.","Voimansiirron huolto oikeilla osilla."]},
+{g:"engines",t:"Moottoriperhe",name:"Minarelli AM6",sub:"2-tahti • 6 vaihdetta",img:"images/rieju-mrt-enduro.jpg",desc:"AM6 on Minarellin yleinen nestejäähdytteinen manuaalimopon moottoriperhe.",models:"Yamaha DT, Rieju MRT, Beta RR ja useat Aprilia-/Peugeot-mallit versiosta riippuen.",facts:["Kaksitahtinen yksisylinterinen moottori.","Kuusivaihteinen manuaalivaihteisto.","Tunnista oikea moottoriversio ennen varaosien tilaamista."],care:["Kytkin ja vaihteistoöljy.","Jäähdytysjärjestelmä.","Sytytys- ja imupuolen alkuperäisosien kunto."]},
+{g:"engines",t:"Moottoriperhe",name:"Rabasa EBS / EBE",sub:"Derbin vanhempi moottoriperhe",img:"images/derbi-senda-supermoto.jpg",desc:"EBS/EBE-tunnuksia käytetään vanhemmissa Derbi-moottoriversioissa.",models:"Vanhemmat Derbi Senda- ja Gilera-mallit.",facts:["2-tahtinen moottoriperhe.","Tarkka rakenne riippuu moottoriversiosta.","Älä sekoita D50B0-versioon."],care:["Tarkista moottorikoodi.","Kunnosta tiivisteet ja laakerit oikeilla osilla.","Huolla jäähdytys ja vaihteisto."]},
+{g:"engines",t:"Moottoriperhe",name:"Rabasa D50B0 / D50B1",sub:"Derbin uudempi moottoriperhe",img:"images/derbi-senda-supermoto.jpg",desc:"D50B0/D50B1 esiintyy useissa uudemmissa Derbi-, Gilera- ja Aprilia-malleissa.",models:"Derbi Senda, Gilera SMT/RCR ja tietyt Aprilia SX/RX -versiot.",facts:["2-tahtinen nestejäähdytteinen moottoriperhe.","Kuusivaihteinen manuaalivaihteisto yleinen.","Tarkista moottorikoodi ja vuosimalli."],care:["Vaihteistoöljy ja kytkin.","Jäähdytysneste ja vesipumppu.","Alkuperäisten sähköosien sopivuus."]},
+{g:"engines",t:"Moottoriperhe",name:"YX160",sub:"4-tahti • pitbike-moottori",img:"images/yx160-pitbike.jpg",desc:"YX160 on 160-kuutioinen yksisylinterinen 4-tahtimoottori, jota käytetään pitbike- ja minipyörissä.",models:"Useat pitbike- ja minipyöräkokoonpanot.",facts:["Yksi yleinen YX160-versio on 4-vaihteinen ja ilma-/öljyjäähdytteinen.","Moottoriversioissa on eroja; varmista tunnus.","Ei sama moottori kuin tavallinen 50 cc Monkey-moottori."],care:["Tarkista öljymäärä ja huoltoväli.","Tarkista venttiilit valmistajan ohjeella.","Tarkista kiinnitykset, ketju ja jarrut."]},
+{g:"engines",t:"Moottoriperhe",name:"GY6",sub:"4-tahti • skootterimoottori",img:"images/skyteam-monkey-tyylinen.jpg",desc:"GY6 on laaja 4-tahtisten skootterimoottorien perhe, jossa on useita tilavuuksia ja koteloversioita.",models:"139QMA/QMB 50 cc ja 152QMI/QMJ 125 cc ovat tavallisia tunnuksia.",facts:["Yksisylinterinen 4-tahtimoottori.","Usein variaattoriveto.","Osat eivät aina sovi eri QMA/QMB- tai QMI/QMJ-versioiden välillä."],care:["Öljy, venttiilit ja suodatin.","Tarkista moottorikoodi.","Huolla variaattorikotelo ohjekirjan mukaan."]}
+];
+const parts=[
+["Ulkonäkö","Peilit, kahvat, tankosuojat, tarrasarjat, istuinpäälliset ja malliin sopivat katteet."],
+["Valot ja sähköt","Hyväksytyt valot, ehjät liittimet, sulakkeet ja alkuperäistä vastaavat johtosarjan osat."],
+["Huolto-osat","Sytytystulpat, suodattimet, vaijerit, tiivisteet ja valmistajan määrityksiä vastaavat öljyt."],
+["Jarrut","Oikean mallin jarrupalat, levyt, letkut ja jarrunesteet. Jarrutyöt kannattaa teettää osaavalla huoltajalla."],
+["Alusta ja renkaat","Ajoneuvoon hyväksytyt renkaat, laakerit ja alkuperäistä vastaavat alustan huolto-osat."],
+["Moottorin kunnostus","Mäntä-, tiiviste-, laakeri- ja venttiiliosat kuluneen moottorin korjaamiseen valmistajan ohjeen mukaan."]
+];
+let tab="all";const cards=document.getElementById("cards"),q=document.getElementById("q"),type=document.getElementById("type"),intro=document.getElementById("intro");
+function render(){
+ const s=q.value.toLowerCase().trim(),t=type.value;
+ if(tab==="parts"){
+  const arr=parts.filter(x=>(x[0]+" "+x[1]).toLowerCase().includes(s));
+  intro.innerHTML="<p class='sub'>Yleisiä huolto-, korjaus- ja ulkonäköosien kategorioita. Sopivuus tarkistetaan aina ajoneuvon tiedoilla.</p>";
+  cards.innerHTML=arr.map(x=>`<article class="card"><div class="content"><span class="tag">Osat</span><h2>${x[0]}</h2><p>${x[1]}</p></div></article>`).join("")||'<div class="empty">Ei hakutuloksia.</div>';return;
+ }
+ const list=data.filter(d=>(tab==="all"||d.g===tab)&&(t==="all"||d.t===t||t==="Moottoriperhe"&&d.t==="Moottoriperhe")&&(!s||[d.name,d.sub,d.desc,d.models,d.t].join(" ").toLowerCase().includes(s)));
+ intro.innerHTML=tab==="all"?"<p class='sub'>Valitse yläreunasta kategoria tai hae nimellä. Avaa kortin lisätiedot nähdäksesi tekniikan ja huollon.</p>":`<p class='sub'>Kategoria: ${tab.toUpperCase()}</p>`;
+ cards.innerHTML=list.map(d=>`<article class="card"><div class="photo"><img src="${d.img}" alt="${d.name} – havainnollistava ajoneuvokuva" loading="lazy"></div><div class="content"><span class="tag">${d.t}</span><span class="tag">${d.g==="engines"?"Moottori":d.g==="pitbike"?"Pitbike":d.g==="scooter"?"Skootteri":d.g==="derbi"?"Derbi":d.g==="am6"?"AM6":"Monkey"}</span><h2>${d.name}</h2><div class="sub">${d.sub}</div><p>${d.desc}</p><p><b>Malleja:</b> ${d.models}</p><details class="details"><summary>Tekniikka ja huolto</summary><b>Perustiedot</b><ul>${d.facts.map(x=>`<li>${x}</li>`).join("")}</ul><b>Huollossa tarkistettavaa</b><ul>${d.care.map(x=>`<li>${x}</li>`).join("")}</ul></details></div></article>`).join("")||'<div class="empty">Ei tuloksia. Kokeile toista hakusanaa.</div>';
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");tab=b.dataset.tab;render()}));
+q.addEventListener("input",render);type.addEventListener("change",render);render();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>

@@ -1,0 +1,11 @@
+MOPOWIKI 2.0 – GITHUB PAGES
+
+1. Pura ZIP kokonaan.
+2. Avaa GitHub-repositoriosi.
+3. Lisää kaikki tiedostot ja images-kansio repositoryn juureen. Älä siirrä kuvia pois images-kansiosta.
+4. Commit changes.
+5. Avaa Settings -> Pages.
+6. Valitse Deploy from a branch, branch main ja folder /(root), tallenna.
+7. Odota julkaisu ja avaa GitHub Pages -osoite.
+
+Kuvat ovat havainnollistavia AI-kuvituksia, eivät valmistajien virallisia tuotekuvia.
